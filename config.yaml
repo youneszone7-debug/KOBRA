@@ -1,0 +1,75 @@
+capture:
+  source: mss                 # mss | adb
+  monitor: 1                  # mss monitor index; 1 is usually primary
+  region: null                # [left, top, width, height], null = full monitor
+  fps: 3
+  adb_screencap: true
+
+input:
+  backend: desktop            # desktop | adb
+  adb_serial: null
+  click_radius: 3
+  jitter_seconds: 0.08
+
+limits:
+  max_loops: 30
+  max_runtime_seconds: 1800
+  no_change_timeout_seconds: 90
+  screenshot_on_error: true
+
+timing:
+  tap_cooldown_seconds: 2.0
+  state_stability_frames: 2
+  transition_wait_seconds: 1.5
+
+detector:
+  default_threshold: 0.88
+  multi_scales: [0.85, 0.95, 1.0, 1.05, 1.15]
+  # Coordinates are relative to captured image, in [x, y, width, height].
+  # Set null to search the entire captured frame.
+  rois:
+    quest_select: null
+    party_confirm: null
+    loading: null
+    auto_battle: null
+    stage_clear: null
+    rewards: null
+    retry: null
+    next_quest: null
+    replay: null
+    connection_retry: null
+    tickets_empty: null
+    stamina_empty: null
+    rank_up: null
+    daily_notice: null
+    event_notice: null
+
+  thresholds:
+    quest_select: 0.88
+    party_confirm: 0.88
+    loading: 0.86
+    auto_battle: 0.87
+    stage_clear: 0.88
+    rewards: 0.88
+    retry: 0.88
+    next_quest: 0.88
+    replay: 0.88
+    connection_retry: 0.88
+    tickets_empty: 0.90
+    stamina_empty: 0.90
+    rank_up: 0.88
+    daily_notice: 0.88
+    event_notice: 0.88
+
+# OCR is a fallback for visible text. Install Tesseract separately.
+ocr:
+  enabled: false
+  language: eng
+  keywords:
+    tickets_empty: ["soul tickets", "no tickets", "not enough tickets"]
+    stamina_empty: ["stamina", "not enough stamina"]
+    stage_clear: ["quest clear", "clear"]
+    retry: ["retry"]
+    next_quest: ["next quest"]
+    replay: ["replay"]
+    connection_retry: ["connection", "retry"]

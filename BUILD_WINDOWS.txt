@@ -1,0 +1,18 @@
+WINDOWS EXE BUILD (NO PYTHON NEEDED ON YOUR PC)
+
+This project includes a GitHub Actions workflow at:
+.github/workflows/build-windows.yml
+
+To build the Windows executable using GitHub's hosted Windows runner:
+1. Create/sign in to a GitHub account.
+2. Create a new repository and upload the contents of this folder.
+3. Open the repository's Actions tab.
+4. Select "Build Windows executable" and choose "Run workflow" (or push to main).
+5. When the run finishes, open it and download the artifact named
+   BBSQuestAutomation-Windows.
+6. Extract the ZIP. Keep BBSQuestAutomation.exe, config.yaml, and templates/
+   together in the same folder. Double-click the EXE to run.
+
+The workflow builds on Windows, which is necessary for a native Windows EXE.
+Tesseract itself is a separate optional application; OCR fallback will be
+unavailable unless Tesseract is installed. Template matching still works.
