@@ -1,0 +1,43 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Build main application
+        run: |
+          pyinstaller --noconfirm --clean --onedir `
+            --name BBSQuestAutomation `
+            --add-data "config.yaml;." `
+            --add-data "templates;templates" `
+            main.py
+
+      - name: Build template capture utility
+        run: |
+          pyinstaller --noconfirm --clean --onedir `
+            --name CaptureTemplates `
+            --add-data "config.yaml;." `
+            capture_templates.py
+
+      - name: Upload Windows applications
+        uses: actions/upload-artifact@v4
+        with:
+          name: BBSQuestAutomation-Windows
+          path: dist/
